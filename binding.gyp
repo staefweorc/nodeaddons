@@ -6,10 +6,7 @@
       "cflags_cc!": [ "-fno-exceptions" ],
       "sources": [ "src/addon.cc" ],
       "include_dirs": [
-        "<!@(node -p \"require('node-addon-api').include\")"
-      ],
-      "dependencies": [
-        "<!(node -p \"require('node-addon-api').gyp\")"
+        "<!(node -p \"require('node-addon-api').include_dir\")"
       ],
       "xcode_settings": {
         "GCC_ENABLE_CPP_EXCEPTIONS": "YES",

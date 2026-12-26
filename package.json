@@ -1,65 +1,68 @@
 {
-  "name": "cppintegrations",
-  "version": "1.0.0",
-  "type": "module",
-  "main": "./dist/index.js",
-  "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
-  },
-  "files": [
-    "dist",
-    "build/Release",
-    "src",
-    "binding.gyp"
-  ],
-  "engines": {
-    "node": ">=24.0.0"
-  },
-  "scripts": {
-    "build": "npm run build:native && npm run build:ts",
-    "build:native": "node-gyp rebuild",
-    "build:ts": "tsc",
-    "build:debug": "node-gyp rebuild --debug",
-    "clean": "node-gyp clean && rimraf dist",
-    "test": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "find . \\( -name \"*.cc\" -o -name \"*.cpp\" -o -name \"*.h\" \\) -exec clang-format -i {} \\;",
-    "docs": "typedoc",
-    "changelog": "git-cliff -o CHANGELOG.md",
-    "prepare": "lefthook install"
-  },
-  "gypfile": true,
-  "keywords": [
-    "node-addon",
-    "napi",
-    "c++"
-  ],
-  "author": "",
-  "license": "ISC",
-  "description": "Playground for Node.js native addons written in C++ with N-API.",
-  "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "@eslint/js": "^10.0.1",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "git-cliff": "^2.14.2",
-    "jest": "^30.5.2",
-    "lefthook": "^2.3.3",
-    "node-api-headers": "^1.9.0",
-    "rimraf": "^6.1.6",
-    "ts-jest": "^29.4.15",
-    "typedoc": "^0.28.20",
-    "typescript": "^7.1.2",
-    "typescript-eslint": "^8.77.0"
-  },
-  "dependencies": {
-    "node-addon-api": "^8.9.2"
-  }
+	"name": "@grml/addon-template",
+	"version": "0.0.0",
+	"description": "Template for a Node.js native addon in C++ with a typed ESM entry point.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"src",
+		"binding.gyp"
+	],
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"build": "npm run build:native && npm run build:ts",
+		"build:native": "node-gyp rebuild",
+		"build:ts": "node node_modules/typescript7/bin/tsc",
+		"clean": "node-gyp clean && node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+		"test": "npm run build && node --import tsx --test \"test/**/*.test.ts\"",
+		"check:pack": "npm run build:ts && scripts/pack-check.sh",
+		"typecheck": "npm run build:ts -- --noEmit && npm run build:ts -- --noEmit -p test/tsconfig.json",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"lint:cpp": "find src \\( -name \"*.cc\" -o -name \"*.cpp\" -o -name \"*.cxx\" -o -name \"*.h\" -o -name \"*.hpp\" \\) -exec clang-format --dry-run --Werror {} +",
+		"format": "biome format --write .",
+		"format:cpp": "find src \\( -name \"*.cc\" -o -name \"*.cpp\" -o -name \"*.cxx\" -o -name \"*.h\" -o -name \"*.hpp\" \\) -exec clang-format -i {} +",
+		"docs": "typedoc",
+		"changelog": "git-cliff -o CHANGELOG.md",
+		"prepare": "lefthook install"
+	},
+	"gypfile": true,
+	"keywords": [
+		"node-addon",
+		"napi",
+		"c++",
+		"template"
+	],
+	"author": "",
+	"license": "ISC",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/staefweorc/nodeaddons.git"
+	},
+	"dependencies": {
+		"node-addon-api": "^8.9.2"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@types/node": "^26.6.12",
+		"git-cliff": "^2.14.2",
+		"lefthook": "^2.3.3",
+		"node-api-headers": "^1.9.0",
+		"tsx": "^4.23.16",
+		"typedoc": "^0.28.20",
+		"typescript": "npm:@typescript/typescript6@^6.0.2",
+		"typescript7": "npm:typescript@^7.1.2"
+	}
 }

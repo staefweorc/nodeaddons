@@ -1,5 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import { hello } from "../lib/index.js";
 
-it("returns the greeting from the native addon", () => {
-	expect(hello()).toBe("Hello from C++!");
+test("returns the greeting from the native addon", () => {
+	assert.equal(hello(), "Hello from C++!");
 });

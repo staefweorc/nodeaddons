@@ -1,0 +1,5 @@
+-xc++
+-std=gnu++20
+-DNAPI_VERSION=8
+-Inode_modules/node-addon-api
+-Inode_modules/node-api-headers/include

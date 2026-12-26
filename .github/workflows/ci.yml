@@ -23,12 +23,13 @@ jobs:
   build:
     name: Build & Test (${{ matrix.os }}, node ${{ matrix.node-version }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
 
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        node-version: [24.x]
+        node-version: [26.x]
 
     steps:
       - name: Checkout code
@@ -46,6 +47,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check C++ formatting
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run lint:cpp
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -53,12 +58,9 @@ jobs:
       - name: Build & test
         run: npm test
 
-      - name: Check C++ formatting
+      - name: Check the packed package
         if: matrix.os == 'ubuntu-latest'
-        run: |
-          find . \( -path ./node_modules -o -path ./build \) -prune -o \
-            \( -name "*.cc" -o -name "*.cpp" -o -name "*.cxx" -o -name "*.h" -o -name "*.hpp" \) -print \
-            | xargs --no-run-if-empty clang-format --dry-run --Werror
+        run: npm run check:pack
 
       - name: Generate API docs
         if: matrix.os == 'ubuntu-latest'

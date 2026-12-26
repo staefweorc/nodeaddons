@@ -1,5 +1,5 @@
 // Native addons (.node files) cannot be imported as ESM, so load them with createRequire.
-import { createRequire } from "module";
+import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 
